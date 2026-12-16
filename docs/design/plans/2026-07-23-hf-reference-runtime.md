@@ -1,7 +1,5 @@
 # TinyInfer HF Reference Runtime Implementation Plan
 
-> Required execution skill: use `superpowers:executing-plans` for sequential execution or
-> `superpowers:subagent-driven-development` when the owner explicitly delegates independent tasks.
 > Check each box only after the stated command and expected result have been observed.
 
 **Goal:** Build a fixed-revision Qwen2.5-0.5B single-request greedy runtime with explicit prefill and
@@ -83,14 +81,14 @@ git status --short --branch
 git rev-parse HEAD
 git rev-parse origin/main
 git merge-base --is-ancestor v0.1.0-g0.5 HEAD
-git worktree add .worktrees/hf-reference-runtime -b agent/hf-reference-runtime
+git worktree add .worktrees/hf-reference-runtime -b feat/hf-reference-runtime
 cd .worktrees/hf-reference-runtime
 uv sync --locked --extra dev --extra inference --extra kernels
 python scripts/verify_g0_5.py
 ```
 
 **Acceptance:** the source checkout is clean; `HEAD` equals `origin/main`; the ancestor check exits 0; the
-new worktree is on `agent/hf-reference-runtime`; the verifier ends with `G0.5 VERIFICATION: PASS`.
+new worktree is on `feat/hf-reference-runtime`; the verifier ends with `G0.5 VERIFICATION: PASS`.
 
 **Stop condition:** do not change runtime code when any baseline assertion fails.
 

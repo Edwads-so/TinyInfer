@@ -25,7 +25,7 @@ agreement，并生成含 Host/CUDA 时间、吞吐量和显存的 20 条规范 J
 - Sampling、beam search、量化、多 GPU 或 CPU offload。
 - 与 vLLM/TensorRT-LLM 的性能优劣结论。
 
-Agent 发现上述需求时必须记录为后续事项，不能扩大当前分支范围。
+执行者发现上述需求时必须记录为后续事项，不能扩大当前分支范围。
 
 ## 3. Preconditions
 
@@ -42,10 +42,9 @@ Agent 发现上述需求时必须记录为后续事项，不能扩大当前分�
 - **网络**：GitHub、PyPI、Hugging Face 可访问；若使用代理，只在 shell 环境配置，禁止写入仓库。
 - **磁盘**：Linux home 所在文件系统至少有 8 GiB 可用空间。
 - **Git**：`main == origin/main`，worktree 干净，`v0.1.0-g0.5` 是当前 HEAD 的祖先。
-- **隔离**：执行分支为 `agent/hf-reference-runtime`，worktree 为
+- **隔离**：执行分支为 `feat/hf-reference-runtime`，worktree 为
   `/home/administrator/projects/TinyInfer/.worktrees/hf-reference-runtime`。
-- **技能**：执行 agent 必须使用 `superpowers:subagent-driven-development` 或
-  `superpowers:executing-plans`；代码任务必须使用 TDD。
+- **方法**：按任务顺序逐项执行，每项完成后验证；代码任务必须使用 TDD。
 
 任一前置条件不成立时状态为 `blocked`，不得开始写 runtime。
 
@@ -146,7 +145,7 @@ python scripts/verify_g0_5.py
 1. 在主 checkout 执行：
 
    ```bash
-   git worktree add .worktrees/hf-reference-runtime -b agent/hf-reference-runtime
+   git worktree add .worktrees/hf-reference-runtime -b feat/hf-reference-runtime
    ```
 
 2. 进入新 worktree，执行第 4 节环境与 G0.5 验证命令。
@@ -526,7 +525,7 @@ git grep -nE 'continuous batching.*(complete|verified)|paged KV.*(complete|verif
 
 4. Alignment 失败时保存 request ID、input IDs、两侧 output IDs、首个 mismatch index、每步 Cache
    长度；禁止保存环境变量或 token。
-5. 不使用 `git reset --hard`、`git checkout -- .` 或强推。若需撤销 agent 自己的单文件未提交变更，
+5. 不使用 `git reset --hard`、`git checkout -- .` 或强推。若需撤销自己的单文件未提交变更，
    使用 `git diff -- <path>` 审查后通过补丁恢复。
 6. 网络超时可重试一次；模型 SHA、测试、agreement、invariant 和 dirty worktree 问题不可通过重试
    绕过。
@@ -535,7 +534,7 @@ git grep -nE 'continuous batching.*(complete|verified)|paged KV.*(complete|verif
 ## 14. Git / Worktree Rules
 
 - **基线**：包含本 workflow 与 implementation plan 的最新 `origin/main`。
-- **分支**：`agent/hf-reference-runtime`。
+- **分支**：`feat/hf-reference-runtime`。
 - **Worktree**：`/home/administrator/projects/TinyInfer/.worktrees/hf-reference-runtime`。
 - **提交边界**：R4.1、R4.2、R5、R6、R7.1、R7.2、G1 docs 各自独立提交。
 - **提交格式**：使用计划中给出的 `feat:`、`test:`、`docs:` 消息。
@@ -544,7 +543,7 @@ git grep -nE 'continuous batching.*(complete|verified)|paged KV.*(complete|verif
 - **强推**：禁止。
 - **清理**：只有合并成功并在 main 上重新验证后，才删除 worktree/branch。
 
-## 15. Agent Handoff Contract
+## 15. Handoff Contract
 
 ### 15.1 开始前必须报告
 
@@ -574,7 +573,7 @@ git grep -nE 'continuous batching.*(complete|verified)|paged KV.*(complete|verif
 - GitHub CI URL 与 conclusion。
 - 明确声明 Phase 2/KV/batching/paged/API/Triton 未实现。
 
-Agent 不得仅提交勾选框、截图或“全部通过”文字作为证据。
+执行者不得仅提交勾选框、截图或“全部通过”文字作为证据。
 
 ## 16. Status Vocabulary
 
@@ -582,7 +581,7 @@ Agent 不得仅提交勾选框、截图或“全部通过”文字作为证据�
 |---|---|
 | `not started` | W0 尚未开始，或 Preconditions 未确认。 |
 | `in progress` | W0–G1 至少一个 Action 已开始，但 Gate 未全部满足。 |
-| `blocked` | Stop Condition 成立且当前 agent 无法安全继续，必须附失败证据。 |
+| `blocked` | Stop Condition 成立且当前执行者无法安全继续，必须附失败证据。 |
 | `verified` | 第 8–10 节全部在当前提交上产生新鲜 PASS，GitHub CI 成功且 worktree 干净。 |
 
 `complete` 只可作为自然语言摘要；正式 Gate 状态使用以上四个词。

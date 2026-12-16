@@ -4,7 +4,7 @@
 >
 > 当前覆盖范围：G0.5 环境基线，以及 Phase 1 Task 1–7
 >
-> 当前分支：`agent/hf-runtime-fix`
+> 当前分支：`fix/hf-runtime`
 >
 > 文档基线提交：`ebd9a00`
 

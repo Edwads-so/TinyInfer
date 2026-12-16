@@ -150,7 +150,7 @@ G0.5 目标：在 WSL2 Ubuntu-22.04 中建立可复现的 Linux、Python、CUDA 
 | 环境诊断脚本 | `scripts/check_environment.py` | 轻量级能力检查 |
 | GPU smoke test | `scripts/check_gpu_smoke.py` | 独立 GPU correctness 验证 |
 | G0.5 验收入口 | `scripts/verify_g0_5.py` | 编排全部质量门 |
-| 工作流标准 | `docs/WORKFLOW_AUTHORING_STANDARD.md` | agent 工作流编写规范 |
+| 工作流标准 | `docs/WORKFLOW_AUTHORING_STANDARD.md` | 工作流编写规范 |
 | 工作流模板 | `docs/templates/WORKFLOW_TEMPLATE.md` | 可复用的工作流起点 |
 | G0.5 设计规格 | `docs/design/specs/2026-07-22-g0-5-closeout-design.md` | 本交付的设计文档 |
 

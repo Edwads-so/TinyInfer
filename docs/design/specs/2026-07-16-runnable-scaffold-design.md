@@ -27,7 +27,7 @@ TinyInfer/
 ├── configs/qwen2_5_0_5b.yaml
 ├── docs/
 │   ├── PROJECT_PLAN.md
-│   └── superpowers/specs/
+│   └── design/specs/
 ├── scripts/check_environment.py
 ├── tests/unit/
 ├── tinyinfer/

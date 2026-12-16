@@ -1,7 +1,5 @@
 # TinyInfer Runnable Scaffold Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Build an installable, executable, documented, and CPU-testable Python foundation for TinyInfer without downloading models or requiring CUDA.
 
 **Architecture:** The `tinyinfer` package exposes a small immutable engine configuration and a dependency-tolerant environment inspector. Two thin command-line entry points render the same structured environment report. Packaging, tests, CI, and documentation establish a reproducible boundary for the later Hugging Face runtime.

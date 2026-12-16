@@ -22,7 +22,7 @@ is verified on native WSL2:
 ## Evidence
 
 - verifier: `scripts/verify_g2_bd.py` (8-step fail-fast gate)
-- implementation/review history: branch `agent/true-batched-decode`
+- implementation/review history: branch `feat/true-batched-decode`
 - runtime: Python 3.11.15, Torch 2.13.0+cu130, Transformers 5.14.1, RTX 4080 SUPER
 
 ## Dense-gather limitation

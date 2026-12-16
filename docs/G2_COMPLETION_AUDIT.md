@@ -6,7 +6,7 @@
 > verified locally at `31e2953` (`docs/G2_P1_REPORT.md`). This audit is otherwise kept
 > as the 2026-09-18 snapshot.
 
-## Evidence available on `codex/g2-p1-throughput`
+## Evidence available on `perf/g2-p1-throughput`
 
 | Requirement | Evidence | Status |
 |---|---|---|

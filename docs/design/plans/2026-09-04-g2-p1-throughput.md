@@ -1,7 +1,5 @@
 # G2-P1 Batching Throughput Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Produce reproducible, correctness-gated GPU evidence comparing sequential, static-batch, and iteration-level continuous-batching throughput for TinyInfer's paged runtime.
 
 **Architecture:** Add a Phase-2-specific workload contract and immutable per-repetition JSONL record rather than changing the frozen G1 record schema. A benchmark entrypoint will submit deterministic request schedules to the existing `BatchEngine`, collect request and aggregate timing/memory measurements, reject token mismatches, and atomically write raw records. A separate dependency-free summarizer will calculate median/p95 metrics from the raw JSONL; a fail-fast verifier will run unit checks, GPU correctness, benchmark, and summary without package installation or downloads.

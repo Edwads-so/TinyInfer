@@ -711,12 +711,12 @@ mask，并用真实 Transformers 版本的 GPU test 锁定行为。
 
 ## 17. Review Decision Required Before Planning
 
-本设计确认后，下一步使用 `superpowers:writing-plans` 编写可执行工作流。计划必须：
+本设计确认后，下一步编写可执行的实施计划。计划必须：
 
 - 按 TDD 拆分 task；
 - 为每个 task 列出 Inputs / Actions / Outputs / Acceptance Criteria；
 - 明确 RED -> GREEN 证据；
 - 明确 WSL/GPU 命令和超时；
 - 明确 worktree、commit、handoff 和 stop conditions；
-- 不允许 agent 在 G2-BD 通过后直接把完整 G2 标为 verified；
+- 不允许在 G2-BD 通过后直接把完整 G2 标为 verified；
 - 不允许绕过当前 baseline 的 pytest/Ruff/Mypy/CI 失败。

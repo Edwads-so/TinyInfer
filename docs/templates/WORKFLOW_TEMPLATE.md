@@ -142,7 +142,7 @@ python -m mypy
 - **标签**：[命名规则和类型]
 - **强推**：禁止。
 
-## 14. Agent Handoff Contract
+## 14. Handoff Contract
 
 ### 开始前报告
 

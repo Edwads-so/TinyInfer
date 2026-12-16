@@ -2,7 +2,7 @@
 
 > 日期：2026-07-22  
 > 状态：待用户审阅  
-> 实施分支：`agent/g0-5-closeout`  
+> 实施分支：`feat/g0-5-closeout`  
 > 基线提交：`48e0abba0eebba3df0d5d0fea7474bc13b9e8e48`
 
 ## 1. 背景
@@ -25,7 +25,7 @@ TinyInfer 当前已经完成 WSL2、Python 3.11、PyTorch CUDA、Transformers �
 1. 建立可重复执行、返回明确退出码的 CUDA/Triton GPU smoke test。
 2. 让环境报告、阶段报告、workflow、实际依赖和 Git 历史互相一致。
 3. 建立一个明确的 G0.5 验收入口和证据清单。
-4. 把工作文档的编写规则固化到仓库，使其他 agent 能按文档执行并留下可审计证据。
+4. 把工作文档的编写规则固化到仓库，使其他开发者能按文档执行并留下可审计证据。
 5. 在完整验收后创建准确的 `v0.1.0-g0.5` 标签并发布到 GitHub。
 
 ## 3. 非目标
@@ -60,7 +60,7 @@ v0.1.0-g0.5
 
 ## 5. 实施边界与工作区策略
 
-- 实施工作在 `agent/g0-5-closeout` 隔离分支进行；
+- 实施工作在 `feat/g0-5-closeout` 隔离分支进行；
 - Windows 原始工作区中的未提交学习文档和旧脚本不得被覆盖或清理；
 - WSL `main` 保持在 `48e0abb`，直到收尾分支验收完成；
 - GPU 验收必须在 WSL2 Ubuntu-22.04 中运行；
@@ -83,7 +83,7 @@ v0.1.0-g0.5
 7. 使用 mask 处理非整 block 尾部；
 8. 使用 `torch.testing.assert_close` 与 `x + y` 比较；
 9. 任何失败返回非零退出码；
-10. 成功时输出结构稳定、可供人工和 agent 识别的 PASS 行。
+10. 成功时输出结构稳定、可供人工和脚本识别的 PASS 行。
 
 环境检查器 `scripts/check_environment.py` 保持轻量和依赖容错。它负责描述能力，不伪装成 GPU correctness test。
 
@@ -152,7 +152,7 @@ GPU kernel 不进入 CPU-only CI。为 smoke script 中可独立验证的纯 Pyt
 
 新增 `docs/WORKFLOW_AUTHORING_STANDARD.md` 与 `docs/templates/WORKFLOW_TEMPLATE.md`。
 
-所有以后交给其他 agent 执行的 workflow 必须包含：
+所有以后按步骤执行的 workflow 必须包含：
 
 1. **Objective**：这份工作最终改变什么；
 2. **Non-goals**：明确禁止顺手加入的内容；
@@ -168,7 +168,7 @@ GPU kernel 不进入 CPU-only CI。为 smoke script 中可独立验证的纯 Pyt
 12. **Stop Conditions**：遇到哪些情况必须停止而不是猜测；
 13. **Failure Handling**：失败证据、清理和恢复方式；
 14. **Git/Worktree Rules**：基线、分支、提交边界、合并和标签规则；
-15. **Agent Handoff Contract**：agent 开始前要读什么，结束时必须报告什么；
+15. **Handoff Contract**：执行者开始前要读什么，结束时必须报告什么；
 16. **Status Vocabulary**：`not started`、`in progress`、`blocked`、`verified` 的精确定义。
 
 禁止仅用勾选框或“已完成”作为验收证据。每一个完成声明必须对应命令、退出码、测试数量、产物路径或可检查的 Git revision。
@@ -250,7 +250,7 @@ pyproject.toml + uv.lock
 - 编写标准和模板均存在并由 README 或 docs 索引链接；
 - 模板包含本设计第 6.6 节全部 16 项；
 - 示例 Gate 使用明确命令、退出码和产物，不只使用勾选框；
-- agent handoff 要求报告修改文件、验证命令、结果、未决问题和 Git 状态。
+- handoff 要求报告修改文件、验证命令、结果、未决问题和 Git 状态。
 
 ## 10. G0.5 Gate / Exit Criteria
 
@@ -321,9 +321,9 @@ verify branch
 
 不使用强推。若远端在实施期间出现新提交，停止发布并重新执行合并与验收。
 
-## 14. Agent Handoff Contract
+## 14. Handoff Contract
 
-执行本设计的 agent 开始前必须：
+执行本设计前必须：
 
 - 阅读本设计、项目计划和 Phase 1 workflow；
 - 报告当前分支、HEAD、origin/main、worktree 和 dirty files；
@@ -339,4 +339,4 @@ verify branch
 - 仍未完成或被阻塞的事项；
 - 当前 Git status 和 commit SHA。
 
-Agent 不得根据旧报告、截图或另一 agent 的口头结论直接勾选 Gate。完成声明必须来自当前提交上的新鲜验证证据。
+执行者不得根据旧报告、截图或他人的口头结论直接勾选 Gate。完成声明必须来自当前提交上的新鲜验证证据。

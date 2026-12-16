@@ -1,7 +1,5 @@
 # True Batched Decode Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Build and verify one-forward heterogeneous batched decode over TinyInfer's shared paged KV pool without claiming block-native attention or full G2 performance completion.
 
 **Architecture:** Keep `PagedKVCache` as the long-lived physical block pool, move logical length and ownership into one `PagedRequestState` per request, and create an ephemeral `BatchedPagedTinyinferCache` for each decode iteration. The adapter writes `[B, Hkv, 1, D]` KV rows into per-request block tables, gathers left-padded dense KV, and lets one Hugging Face Qwen forward process all eligible running requests.
@@ -43,7 +41,7 @@ The deliverable is the **G2-BD correctness checkpoint**, not G2-P performance ev
 ## 3. Preconditions
 
 - **Baseline:** local `main` contains approved design commit `1c1333a` and this plan commit.
-- **Worktree:** controller-created branch `agent/true-batched-decode` at `/home/administrator/projects/TinyInfer/.worktrees/true-batched-decode`.
+- **Worktree:** controller-created branch `feat/true-batched-decode` at `/home/administrator/projects/TinyInfer/.worktrees/true-batched-decode`.
 - **OS:** WSL2 Ubuntu 22.04; Windows PowerShell is only the controller shell.
 - **Python:** 3.11.15 from the locked `.venv`.
 - **Runtime:** Torch 2.13.0+cu130, Transformers 5.14.1, Triton 3.7.1.
@@ -1174,7 +1172,7 @@ Stop and report evidence when:
 
 ## 13. Git / Worktree Rules
 
-- **Branch:** `agent/true-batched-decode`.
+- **Branch:** `feat/true-batched-decode`.
 - **Worktree:** controller-created native WSL path stated above.
 - **Commits:** one after each Task 0–9.
 - **Style:** `chore:`, `docs:`, `fix:`, `refactor:`, `feat:`, or `test:`.
@@ -1183,7 +1181,7 @@ Stop and report evidence when:
 - **Tags/force push/destructive reset:** prohibited.
 - **Worktree create/remove:** controller only.
 
-## 14. Agent Handoff Contract
+## 14. Handoff Contract
 
 ### Start Report
 
@@ -1216,7 +1214,7 @@ commit SHA/subject and final status
 confirmation of no push/merge/tag
 ```
 
-The controller independently checks the diff and focused test before the next task. Task 8/9 require fresh GPU evidence; screenshots or old agent reports are insufficient.
+The controller independently checks the diff and focused test before the next task. Task 8/9 require fresh GPU evidence; screenshots or old reports are insufficient.
 
 ## 15. Status Vocabulary
 
@@ -1234,7 +1232,7 @@ The controller independently checks the diff and focused test before the next ta
 
 After acceptance:
 
-1. use `superpowers:finishing-a-development-branch` for integration;
+1. merge the branch through a reviewed pull request after CI passes;
 2. write a separate G2-P plan for serial versus B=1/2/4/8 evidence;
 3. profile dense gather before selecting a Triton kernel;
 4. mark full G2 only after G2-BD, G2-P, and original project-plan conditions pass.

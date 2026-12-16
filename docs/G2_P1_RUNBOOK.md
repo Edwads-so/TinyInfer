@@ -12,7 +12,7 @@ records only after each request matches its own Hugging Face greedy reference.
 
 ## Preconditions
 
-- Native Linux or WSL2 checkout of branch `codex/g2-p1-throughput` (or its merged
+- Native Linux or WSL2 checkout of branch `perf/g2-p1-throughput` (or its merged
   equivalent), with a clean worktree.
 - NVIDIA CUDA device visible to PyTorch; `python -c "import torch; assert torch.cuda.is_available()"`
   must exit zero.

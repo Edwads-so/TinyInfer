@@ -698,7 +698,7 @@ HF_HUB_OFFLINE=1 python benchmarks/bench_reference.py \
 
 ---
 
-## 第五部分：Agent 视角 QA
+## 第五部分：设计取舍 QA
 
 ### Q: 为什么所有数据结构都用 `@dataclass(frozen=True, slots=True)`？
 

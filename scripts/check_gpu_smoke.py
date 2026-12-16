@@ -11,7 +11,7 @@ Design §6.1 -- ten explicit requirements:
 7.  Use a mask for partial-block tails.
 8.  Compare against x + y with torch.testing.assert_close.
 9.  Return non-zero exit on any failure.
-10. On success, print a structured PASS line for humans and agents.
+10. On success, print a structured PASS line for humans and scripts.
 """
 
 from __future__ import annotations

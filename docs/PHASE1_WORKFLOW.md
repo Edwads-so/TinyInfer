@@ -657,7 +657,7 @@ git pull --ff-only
 实现前建立隔离 worktree 和分支：
 
 ```text
-branch: agent/hf-reference-runtime
+branch: feat/hf-reference-runtime
 worktree: .worktrees/hf-reference-runtime
 ```
 
@@ -676,7 +676,7 @@ Document Phase 1 results
 
 每次提交只包含一个可独立评审的行为。模型权重、`.venv`、cache、token、原始 profiler 巨型文件不得提交。
 
-当前 Codex workspace 指向 Windows 路径。Linux checkout 建立后，应把工作区切换到 WSL 路径或从 WSL 环境启动开发工具。不要一边让 Codex 修改 Windows checkout，一边在 Linux checkout 手工修改相同文件。
+当前编辑器工作区指向 Windows 路径。Linux checkout 建立后，应把工作区切换到 WSL 路径或从 WSL 环境启动开发工具。不要同时在 Windows checkout 和 Linux checkout 中修改相同文件。
 
 ## 16. 错误处理与停止条件
 

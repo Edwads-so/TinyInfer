@@ -93,7 +93,7 @@ def test_summarize_missing_triton_reports_failure() -> None:
 
 
 def test_summarize_output_contains_pass_or_fail() -> None:
-    """Design §6.1 item 10: structured PASS line for humans and agents."""
+    """Design §6.1 item 10: structured PASS line for humans and scripts."""
     results = [SmokeResult("matmul"), SmokeResult("triton-add")]
     exit_code = summarize_results(results)
     assert exit_code == 0
